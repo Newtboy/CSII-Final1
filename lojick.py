@@ -7,17 +7,19 @@ from PyQt6.QtCore import QUrl
 from PyQt6.QtMultimedia import QMediaPlayer, QAudioOutput
 from PyQt6.QtMultimediaWidgets import QVideoWidget
 from PyQt6.QtWidgets import QMainWindow
-from FinalProjects.P1.ghouuhey import Ui_MainWindow
-from FinalProjects.P1.television import Television
+from ghouuhey import Ui_MainWindow
+from television import Television
 
 
 class Lojick(QMainWindow, Ui_MainWindow): # {
 	"""Provides the graphical interface and media playback for the television"""
 
-	def __init__(self) -> None:
+	def __init__(self, grading: bool) -> None:
 		"""Initialize the interface, media player, and button connections"""
 		super().__init__()
 		self.setupUi(self)
+
+		self.gradingMode = grading
 
 		# Media Player
 		self.videoWidget = QVideoWidget(self.viewScreen)
@@ -162,29 +164,11 @@ class Lojick(QMainWindow, Ui_MainWindow): # {
 
 		link = os.path.dirname(__file__) + os.sep + "videos" + os.sep
 		self.channelLabel.setText(f"Channel {self.tv.getChannel()}")
-		match self.tv.getChannel():
-			case 1:
-				link += "eggman.mp4"
-			case 0:
-				link += "hey.mp4"
-			case 2:
-				link += "muffintime.mp4"
-			case 3:
-				link += "splode.mp4"
-			case 4:
-				link += "kg.mp4"
-			case 5:
-				link += "tm.mp4"
-			case 6:
-				link += "nt.mp4"
-			case 7:
-				link += "gc.mp4"
-			case 8:
-				link += "mbt.mp4"
-			case 9:
-				link += "corn.mp4"
-			case _:
-				link = ""
+		if (self.gradingMode): # {
+			ls = ["hey.mp4","splode.mp4", "gc.mp4","limc.mp4","obamarhythm.mp4", "mibb.mp4","bjps2.mp4","fk.mp4","ddh.mp4", "fml.mp4"]
+		else:
+			ls = ["eggman.mp4", "hey.mp4", "muffintime.mp4", "splode.mp4", "kg.mp4","tm.mp4","nt.mp4", "gc.mp4","mbt.mp4","corn.mp4"]
+		link += ls[self.tv.getChannel()]
 
 		if (not link or not os.path.isfile(link)):
 			self.mediaPlayer.stop()
